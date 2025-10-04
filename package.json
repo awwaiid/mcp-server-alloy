@@ -1,16 +1,23 @@
 {
   "name": "mcp-server-alloy",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "build/index.js",
+  "bin": {
+    "mcp-server-alloy": "build/index.js"
+  },
   "scripts": {
+    "build": "tsc",
+    "start": "node build/index.js",
+    "dev": "tsc && node build/index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": ["mcp", "alloy", "modeling", "model-context-protocol"],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "MCP server for executing Alloy modeling language code",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.7.0",
+    "alloy-lang": "^6.2.0-6",
     "zod": "^3.24.2"
   },
   "devDependencies": {
