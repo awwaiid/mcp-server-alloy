@@ -56,10 +56,16 @@ await server.connect(transport);
 
 ## Alloy Integration
 
-The server should integrate with the `alloy-lang` npm package to:
-- Execute Alloy model checking
-- Parse Alloy specifications
-- Return analysis results to the LLM
+The server integrates with the `alloy-lang` npm package which provides a JavaScript wrapper around the Alloy binary:
+
+```typescript
+import alloy from "alloy-lang";
+
+const result = alloy.eval("sig Thing {} run { one Thing }");
+// Returns structured JSON with instances, values, and solver results
+```
+
+The `alloy-lang` package automatically resolves the binary path, so no PATH configuration is needed.
 
 Reference materials:
 - [Alloy Tools](https://alloytools.org/)
@@ -69,7 +75,9 @@ Reference materials:
 
 ## Project Structure
 
-- `src/index.ts` - Main server implementation (currently empty)
+- `src/index.ts` - Main server implementation
+- `src/alloy-lang.d.ts` - TypeScript type definitions for alloy-lang
+- `build/` - Compiled JavaScript output
 - `package.json` - ES module configuration (`"type": "module"`)
 - Node modules are ES modules (`.js` imports)
 

@@ -3,74 +3,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { spawnSync } from "child_process";
-import { fileURLToPath } from "url";
-import { dirname, join } from "path";
-import { writeFileSync, unlinkSync } from "fs";
-import { tmpdir } from "os";
-import { randomBytes } from "crypto";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-// Helper function to execute Alloy code
-function executeAlloy(code: string): { success: boolean; result: any } {
-  try {
-    // Write code to temporary file
-    const tempFile = join(tmpdir(), `alloy-${randomBytes(8).toString('hex')}.als`);
-    writeFileSync(tempFile, code);
-
-    // Execute alloy-lang from node_modules
-    const alloyBin = join(__dirname, "..", "node_modules", ".bin", "alloy-lang");
-    const result = spawnSync(alloyBin, ["exec", "-o", "-", "-t", "json", tempFile], {
-      encoding: "utf-8",
-      maxBuffer: 10 * 1024 * 1024, // 10MB buffer
-    });
-
-    // Clean up temp file
-    try {
-      unlinkSync(tempFile);
-    } catch {}
-
-    if (result.error) {
-      return {
-        success: false,
-        result: { error: `Failed to execute: ${result.error.message}` }
-      };
-    }
-
-    if (result.stderr) {
-      return {
-        success: false,
-        result: { error: result.stderr }
-      };
-    }
-
-    if (result.stdout) {
-      try {
-        return {
-          success: true,
-          result: JSON.parse(result.stdout)
-        };
-      } catch {
-        return {
-          success: true,
-          result: { raw: result.stdout }
-        };
-      }
-    }
-
-    return {
-      success: false,
-      result: { error: "No output from Alloy" }
-    };
-  } catch (error) {
-    return {
-      success: false,
-      result: { error: error instanceof Error ? error.message : String(error) }
-    };
-  }
-}
+import alloy from "alloy-lang";
 
 // Create MCP server
 const server = new McpServer({
@@ -86,28 +19,41 @@ server.tool(
     code: z.string().describe("The Alloy modeling language code to execute"),
   },
   async ({ code }) => {
-    const { success, result } = executeAlloy(code);
+    try {
+      const result = alloy.eval(code);
 
-    if (!success || result.error) {
+      if (result.error) {
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Error executing Alloy code: ${result.error}`
+            }
+          ],
+          isError: true
+        };
+      }
+
       return {
         content: [
           {
             type: "text",
-            text: `Error executing Alloy code: ${result.error || JSON.stringify(result)}`
+            text: JSON.stringify(result, null, 2)
+          }
+        ]
+      };
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Error executing Alloy code: ${errorMessage}`
           }
         ],
         isError: true
       };
     }
-
-    return {
-      content: [
-        {
-          type: "text",
-          text: JSON.stringify(result, null, 2)
-        }
-      ]
-    };
   }
 );
 

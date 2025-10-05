@@ -11,13 +11,18 @@
     "dev": "tsc && node build/index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": ["mcp", "alloy", "modeling", "model-context-protocol"],
+  "keywords": [
+    "mcp",
+    "alloy",
+    "modeling",
+    "model-context-protocol"
+  ],
   "author": "",
   "license": "ISC",
   "description": "MCP server for executing Alloy modeling language code",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.7.0",
-    "alloy-lang": "^6.2.0-6",
+    "alloy-lang": "^6.2.0-8",
     "zod": "^3.24.2"
   },
   "devDependencies": {
