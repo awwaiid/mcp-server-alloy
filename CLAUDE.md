@@ -15,10 +15,12 @@ This is an MCP (Model Context Protocol) server that integrates the Alloy modelin
 
 ## Development Commands
 
-Currently the project has minimal npm scripts defined:
-- `npm test` - Not yet implemented
-
-Note: TypeScript compilation and build commands should be added to package.json when implementation begins.
+- `npm run build` - Compile TypeScript to JavaScript
+- `npm run dev` - Build and run the server
+- `npm start` - Run the built server
+- `npm run lint` - Check code with ESLint
+- `npm run lint:fix` - Fix auto-fixable ESLint issues
+- `npm test` - Run tests (not yet implemented)
 
 ## MCP Server Architecture
 

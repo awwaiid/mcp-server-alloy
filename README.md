@@ -38,6 +38,12 @@ npm run build
 # Build and run
 npm run dev
 
+# Lint code
+npm run lint
+
+# Fix linting issues
+npm run lint:fix
+
 # Run tests
 npm test
 ```
