@@ -22,7 +22,8 @@ server.tool(
     try {
       const result = alloy.eval(code);
 
-      if (result.error) {
+      // Type guard: check if result is an error
+      if ('error' in result) {
         return {
           content: [
             {
@@ -34,6 +35,7 @@ server.tool(
         };
       }
 
+      // TypeScript now knows result is AlloySuccessResult
       return {
         content: [
           {

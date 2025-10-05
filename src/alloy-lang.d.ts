@@ -1,20 +1,27 @@
 declare module 'alloy-lang' {
-  export interface AlloyResult {
-    duration?: number;
-    incremental?: boolean;
-    instances?: Array<{
-      messages: any[];
-      skolems: Record<string, any>;
-      state: number;
-      values: Record<string, any>;
-    }>;
-    localtime?: string;
-    loopstate?: number;
-    sigs?: Record<string, any>;
-    timezone?: string;
-    utctime?: number;
-    error?: string;
+  export interface AlloyInstance {
+    messages: unknown[];
+    skolems: Record<string, unknown>;
+    state: number;
+    values: Record<string, unknown>;
   }
+
+  export interface AlloySuccessResult {
+    duration: number;
+    incremental: boolean;
+    instances: AlloyInstance[];
+    localtime: string;
+    loopstate: number;
+    sigs: Record<string, unknown>;
+    timezone: string;
+    utctime: number;
+  }
+
+  export interface AlloyErrorResult {
+    error: string;
+  }
+
+  export type AlloyResult = AlloySuccessResult | AlloyErrorResult;
 
   export function evalRaw(alloyProgram: string): string;
   export function eval(alloyProgram: string): AlloyResult;
