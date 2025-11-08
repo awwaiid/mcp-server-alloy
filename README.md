@@ -4,6 +4,10 @@ This is an MCP server that can let you run a local Alloy-Language server. You ca
 
 > Alloy is an open source language and analyzer for software modeling. It has been used in a wide range of applications, from finding holes in security mechanisms to designing telephone switching networks. This site provides language documentation, tool downloads, and a repository of links to case studies and applications. As the open source community grows, this site will also provide access to extensions of the Alloy Analyzer, and tools built on top of it and on top of Kodkod, its model finding engine. ([alloytools.org](https://alloytools.org/))
 
+<a href="https://glama.ai/mcp/servers/@awwaiid/mcp-server-alloy">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@awwaiid/mcp-server-alloy/badge" alt="Server for Alloy Modeling Language MCP server" />
+</a>
+
 This MCP server uses the [alloy-lang npm package](https://www.npmjs.com/package/alloy-lang) which bundles the language binary for easy use from nodejs.
 
 ## Installation
@@ -86,5 +90,3 @@ run { some n: Node | n in n.^edges } for 5
 * [Version 6 overview](https://alloytools.org/alloy6.html)
 * [Language documentation](https://alloytools.org/documentation.html)
 * [Model Context Protocol](https://modelcontextprotocol.io)
-
-
